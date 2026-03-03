@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACTO</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet Routing Machine CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+    <header>
+        <div class="ses">S.E.S. Energía Sostenible</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">¿QUIÉNES SOMOS?</a></li>
+                <li><a href="galeria.html">GALERÍA</a></li>
+                <li><a href="presupuesto.html">PRESUPUESTO</a></li>
+                <li><a href="contacto.html" class="active">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-theme" class="theme-button">🌙 Modo Oscuro</button>
+    </header>
+
+    <main>
+        <section>
+            <h1>Ubicación</h1>
+            <p>Introduce tu dirección para calcular la ruta hasta nuestras oficinas.</p>
+            
+            <!-- Formulario para calcular ruta -->
+            <div class="ruta-formulario">
+                <div class="form-group">
+                    <label for="direccion-cliente">Tu dirección:</label>
+                    <input type="text" id="direccion-cliente" placeholder="Ej: Calle Mayor 1, Madrid">
+                </div>
+                <button type="button" id="calcular-ruta" class="boton-ruta">🗺️ Calcular Ruta</button>
+                <div id="info-ruta" class="info-ruta"></div>
+            </div>
+            
+            <!-- Contenedor para el mapa de OpenStreetMap -->
+            <div id="mapa" style="width: 100%; height: 500px; border-radius: 10px; overflow: hidden; margin-top: 20px;">
+            </div>
+        </section>
+        
+        <section>
+            <h2>DATOS DE CONTACTO</h2>
+            <div class="datos-contacto">
+                <p><strong>S.E.S. Soluciones Energéticas Sostenibles</strong></p>
+                <p>CIF: B458000989</p>
+                <p>Dirección: C/ Río Guadarrama, 77, 45007 Toledo</p>
+                <p>Teléfono: +34 600 000 000</p>
+                <a href="mailto:info@ses-energia.es" class="mail">info@ses-energia.es</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+            <div class="social">
+                <a href="#"><img src="../images/facebook.png" alt="Facebook"></a>
+                <a href="#"><img src="../images/x.png" alt="X (Twitter)"></a>
+                <a href="#"><img src="../images/instagram.png" alt="Instagram"></a>
+            </div>
+        <div class="footer-content">
+            <div class="footer-direccion">
+                <p><strong>S.E.S. Soluciones Energéticas Sostenibles</strong></p>
+                <p>C/ Río Guadarrama, 77, 45007 Toledo</p>
+                <p>CIF: B458000989 | Tel: +34 600 000 000</p>
+            </div>
+            <div class="footer-legal">
+                <a href="politica-privacidad.html" class="legal-link">Política de Privacidad</a>
+                <span> | </span>
+                <a href="aviso-legal.html" class="legal-link">Aviso Legal</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 S.E.S. Energía Sostenible - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="../js/contacto.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Leaflet Routing Machine JS -->
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+</body>
+</html>

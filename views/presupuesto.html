@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESUPUESTO</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="ses">S.E.S. Energía Sostenible</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">¿QUIÉNES SOMOS?</a></li>
+                <li><a href="galeria.html">GALERÍA</a></li>
+                <li><a href="presupuesto.html" class="active">PRESUPUESTO</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-theme" class="theme-button">🌙 Modo Oscuro</button>
+    </header>
+
+    <main>
+        <section>
+            <h1>Solicita tu presupuesto personalizado</h1>
+            <p>Selecciona los servicios que necesitas y completa tus datos. Recibirás una propuesta sin compromiso en menos de 24 horas.</p>
+
+            <div id="mensaje-exito" class="mensaje-exito">
+                <h2>✅ ¡Gracias por tu solicitud!</h2>
+                <p>Nos pondremos en contacto contigo muy pronto.</p>
+            </div>
+
+            <div id="formulario-contenedor">
+                <div class="formulario-container">
+                    <!-- Columna izquierda: servicios -->
+                    <div class="servicios-columna">
+                        <h3>Servicios disponibles</h3>
+                        
+                        <!-- PRODUCTO: Selección de servicios -->
+                        <div id="lista-servicios"></div>
+                        
+                        <!-- PLAZO: Input numérico para descuento -->
+                        <div class="form-group">
+                            <label for="plazo">Plazo de entrega (meses) *</label>
+                            <input type="number" id="plazo" name="plazo" min="1" max="24" value="12" required>
+                            <small id="plazo-info">A partir de 12 meses: 5% descuento | A partir de 18 meses: 10% descuento</small>
+                            <div class="error" id="error-plazo">Introduce un plazo válido (1-24 meses).</div>
+                        </div>
+                        
+                        <!-- EXTRAS: Checkboxes que suman -->
+                        <div class="form-group">
+                            <label>Extras opcionales</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-mantenimiento" name="extras" value="150">
+                                <label for="extra-mantenimiento">Mantenimiento anual (+150€)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-garantia" name="extras" value="200">
+                                <label for="extra-garantia">Garantía extendida 5 años (+200€)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="extra-monitoring" name="extras" value="100">
+                                <label for="extra-monitoring">Monitorización online (+100€)</label>
+                            </div>
+                        </div>
+                        
+                        <!-- PRESUPUESTO FINAL -->
+                        <div class="total-recuadro">
+                            <div>Subtotal: <span id="subtotal-valor">0 €</span></div>
+                            <div>Descuento: <span id="descuento-valor">0 €</span></div>
+                            <div>Extras: <span id="extras-valor">0 €</span></div>
+                            <div style="border-top: 2px solid var(--primary-color); margin-top: 10px; padding-top: 10px;">
+                                TOTAL: <span id="total-valor">0 €</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: datos personales -->
+                    <div class="datos-columna">
+                        <h4>Tus datos</h4>
+                        <form id="formulario-presupuesto" novalidate>
+                            <!-- NOMBRE -->
+                            <div class="form-group">
+                                <label for="nombre">Nombre *</label>
+                                <input type="text" id="nombre" name="nombre" maxlength="15" required>
+                                <small>Solo letras, máx 15 caracteres</small>
+                                <div class="error" id="error-nombre">Solo letras, máx 15 caracteres.</div>
+                            </div>
+
+                            <!-- APELLIDOS -->
+                            <div class="form-group">
+                                <label for="apellidos">Apellidos *</label>
+                                <input type="text" id="apellidos" name="apellidos" maxlength="40" required>
+                                <small>Solo letras, máx 40 caracteres</small>
+                                <div class="error" id="error-apellidos">Solo letras, máx 40 caracteres.</div>
+                            </div>
+
+                            <!-- TELÉFONO -->
+                            <div class="form-group">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" maxlength="9" required>
+                                <small>Solo números, máx 9 dígitos</small>
+                                <div class="error" id="error-telefono">Solo números, máx 9 dígitos.</div>
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                                <div class="error" id="error-email">Introduce un email válido.</div>
+                            </div>
+
+                            <!-- MENSAJE -->
+                            <div class="form-group">
+                                <label for="mensaje">Mensaje (opcional)</label>
+                                <textarea id="mensaje" name="mensaje"></textarea>
+                            </div>
+
+                            <!-- POLÍTICA DE PRIVACIDAD -->
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="politica" name="politica" required>
+                                <label for="politica">
+                                    Acepto la 
+                                    <a href="../politica-privacidad.html" target="_blank">
+                                        Política de Privacidad
+                                    </a> *
+                                </label>
+                            </div>
+                            <div class="error" id="error-politica">Debes aceptar la política de privacidad.</div>
+
+                            <!-- BOTONES -->
+                            <button type="submit" class="boton-enviar" id="boton-enviar" disabled>
+                                Solicitar presupuesto
+                            </button>
+                            <button type="reset" class="boton-reset" id="boton-reset">
+                                Resetear formulario
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+                <div class="social">
+                    <a href="#"><img src="../images/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="../images/x.png" alt="X (Twitter)"></a>
+                    <a href="#"><img src="../images/instagram.png" alt="Instagram"></a>
+                </div>
+        <div class="footer-content">
+            <div class="footer-direccion">
+                <p><strong>S.E.S. Soluciones Energéticas Sostenibles</strong></p>
+                <p>C/ Río Guadarrama, 77, 45007 Toledo</p>
+                <p>CIF: B458000989 | Tel: +34 600 000 000</p>
+            </div>
+            <div class="footer-legal">
+                <a href="politica-privacidad.html" class="legal-link">Política de Privacidad</a>
+                <span> | </span>
+                <a href="aviso-legal.html" class="legal-link">Aviso Legal</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 S.E.S. Energía Sostenible - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/presupuesto.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALERÍA</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="ses">S.E.S. Energía Sostenible</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">¿QUIÉNES SOMOS?</a></li>
+                <li><a href="galeria.html" class="active">GALERÍA</a></li>
+                <li><a href="presupuesto.html">PRESUPUESTO</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-theme" class="theme-button">🌙 Modo Oscuro</button>
+    </header>
+
+    <main>
+        <section>
+            <h1>Nuestras instalaciones</h1>
+            <p>Haz clic en cualquier imagen para ampliarla.</p>
+
+            <!-- Galería de imágenes -->
+            <div class="galeria" id="galeria-imagenes">
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+            <div class="social">
+                <a href="#"><img src="../images/facebook.png" alt="Facebook"></a>
+                <a href="#"><img src="../images/x.png" alt="X (Twitter)"></a>
+                <a href="#"><img src="../images/instagram.png" alt="Instagram"></a>
+            </div>
+        <div class="footer-content">
+            <div class="footer-direccion">
+                <p><strong>S.E.S. Soluciones Energéticas Sostenibles</strong></p>
+                <p>C/ Río Guadarrama, 77, 45007 Toledo</p>
+                <p>CIF: B458000989 | Tel: +34 600 000 000</p>
+            </div>
+            <div class="footer-legal">
+                <a href="politica-privacidad.html" class="legal-link">Política de Privacidad</a>
+                <span> | </span>
+                <a href="aviso-legal.html" class="legal-link">Aviso Legal</a>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 S.E.S. Energía Sostenible - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para imagen ampliada -->
+    <div id="modal">
+        <span id="cerrar-modal">&times;</span>
+        <img id="imagen-ampliada" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Imagen ampliada">
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script>
+        // galeria.js integrado
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Lista de imágenes
+            const imagenes = [
+                { src: '../images/panel_solar.jpeg', alt: 'Instalación de paneles solares en tejado' },
+                { src: '../images/aerotermia.jpg', alt:  'Bomba de calor aerotérmica exterior' },
+                { src: '../images/oficina.jpg', alt: 'Oficina de S.E.S. en Toledo' },
+                { src: '../images/esquema_fotovoltaico.jpg', alt: 'Detalle de conexión fotovoltaica' },
+                { src: '../images/recuperacion.png', alt: 'Sistema de ventilación con recuperación' },
+                { src: '../images/cliente.jpeg', alt: 'Cliente satisfecho con su instalación' }
+            ];
+
+            // 2. Contenedor de la galería
+            const contenedor = document.getElementById('galeria-imagenes');
+            if (!contenedor) return;
+
+            // 3. Limpiar mensaje de carga
+            contenedor.innerHTML = '';
+
+            // 4. Crear miniaturas
+            imagenes.forEach(img => {
+                const imgMini = document.createElement('img');
+                imgMini.src = img.src;
+                imgMini.alt = img.alt;
+                imgMini.title = img.alt;
+
+                // Al hacer clic, abrir en modal
+                imgMini.addEventListener('click', function() {
+                    document.getElementById('imagen-ampliada').src = img.src;
+                    document.getElementById('imagen-ampliada').alt = img.alt;
+                    document.getElementById('modal').style.display = 'flex';
+                });
+
+                contenedor.appendChild(imgMini);
+            });
+
+            // 5. Cerrar modal al hacer clic en la X o fuera de la imagen
+            document.getElementById('cerrar-modal').addEventListener('click', function() {
+                document.getElementById('modal').style.display = 'none';
+            });
+
+            document.getElementById('modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
